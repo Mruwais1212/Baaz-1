@@ -11,6 +11,7 @@ export interface Provider {
   price: number;
   image: string;
   initials: string;
+  category: string;
 }
 
 interface ProviderCardProps {
@@ -33,6 +34,9 @@ const ProviderCard = ({ provider }: ProviderCardProps) => {
               <Star className="h-4 w-4 text-yellow-400 fill-current" />
               <span>{provider.rating.toFixed(1)}</span>
               <span>({provider.reviews} reviews)</span>
+            </div>
+            <div className="mt-2 inline-flex items-center rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-brand-blue">
+              {provider.category.charAt(0).toUpperCase() + provider.category.slice(1)}
             </div>
           </div>
         </div>
